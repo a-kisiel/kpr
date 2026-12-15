@@ -24,27 +24,57 @@ export default function Lightbox(props: any) {
     setOpen(false);
   };
 
-  const ratio = props.width / props.height;
+  const item = props.item;
+
+  let detailsLink, compressedSrc, uncompressedSrc, thumbnailSrc;
+
+  const type = props.type ?? 'piece';
+
+  detailsLink = '';
+  compressedSrc = uncompressedSrc = 'https://d239vh0ohrdra5.cloudfront.net/';
   
-  const imgSet = `url(${props.webpSrc}), url(${props.jpgSrc})`;
+  if (type === 'piece') {
+    detailsLink = '/portfolio';
+    compressedSrc += 'hashed_';
+    uncompressedSrc += 'hashed_';
+    thumbnailSrc = `url(https://d239vh0ohrdra5.cloudfront.net/thumbnails/pieces/${item.hash}.jpg)`;
+  }
+  if (type === 'book') {
+    detailsLink = '/books';
+    compressedSrc += 'books/';
+    uncompressedSrc += 'books/';
+  }
+  if (type === 'sketch') {
+    detailsLink = '/sketches'
+    compressedSrc += 'sketches/';
+    uncompressedSrc += 'sketches/';
+  }
+  detailsLink += `/${item.hash}`;
+  compressedSrc += `compressed/${item.hash}.webp`;
+  uncompressedSrc += `uncompressed/${item.hash}.jpg`;
+
+  const srcSet = `${compressedSrc}, ${uncompressedSrc}`;
+  const imgSet = `url(${compressedSrc}), url(${uncompressedSrc})`;
+
+  const ratio = item.image_width / item.image_height;
 
   const sizedDiv = <div
     className='gallery-img'
     style={{
       aspectRatio: ratio,
-      backgroundColor: props.backgroundColor ?? ''
+      backgroundColor: item.image_color ?? ''
     }}
   >
-    <div className='thumbnail-mask' style={{backgroundImage: props.thumbnailSrc ? `url(${props.thumbnailSrc})` : ''}}></div>
+    <div className='thumbnail-mask' style={{backgroundImage: thumbnailSrc ?? ''}}></div>
     <div className='loading-mask'></div>
     <img
       onLoadStart={handleLoadStart}
       onLoad={handleLoaded}
       onError={(e) => console.log(e)}
       onClick={handleOpen}
-      srcSet={props.source}
-      aria-label={props.name}
-      alt={props.name}
+      srcSet={srcSet}
+      aria-label={item.title}
+      alt={item.title}
       style={{opacity: loaded ? 1 : 0}}
     />
   </div>;
@@ -53,35 +83,35 @@ export default function Lightbox(props: any) {
     <div 
       onClick={handleOpen}
       className='img-sm'
-      title={props.name}
-      aria-label={props.name}
+      title={item.title}
+      aria-label={item.title}
       style={{"backgroundImage": imgSet}}
     ></div> :
     sizedDiv;
     
   const title = props.useSmall ?
     null :
-    <div className='gallery-img-title'>{props.name}</div>;
+    <div className='gallery-img-title'>{item.title}</div>;
 
   const mediaArr: string[] = [];
   props.media.forEach((m: any) => mediaArr.push(m?.title));
 
   let date = '';
-  if (props.startDate)
-    date += props.startDate;
-  if (props.startDate && props.endDate)
+  if (item.start_date)
+    date += item.start_date;
+  if (item.start_date && item.end_date)
     date += ' - ';
-  if (props.endDate)
-    date += props.endDate;
+  if (item.end_date)
+    date += item.end_date;
 
   const description = props.noDescription ?
     null :
     <div className='img-description'>
-      <Link to={`/portfolio/${props.hash}`}>
-        <h2 className="img-title">{props.name}</h2>
+      <Link to={detailsLink}>
+        <h2 className="img-title">{item.title}</h2>
         <h2 className='img-media'>{mediaArr.join(', ')}</h2>
         <h2 className='img-date'>{date}</h2>
-        <h2 className='view-page' style={{marginTop: '5px', marginBottom: '5px'}}>View more</h2>
+        {props.type !== 'sketch' && <h2 className='view-page' style={{marginTop: '5px', marginBottom: '5px'}}>View more</h2>}
       </Link>
     </div>
 
@@ -99,7 +129,7 @@ export default function Lightbox(props: any) {
           <div className="img-lightbox">
             <TransformWrapper doubleClick={{mode: 'reset'}}>
               <TransformComponent>
-                <img srcSet={props.source} className='zoomable' alt={props.name}/>
+                <img srcSet={srcSet} className='zoomable' alt={item.title}/>
               </TransformComponent>
             </TransformWrapper>
             {description}

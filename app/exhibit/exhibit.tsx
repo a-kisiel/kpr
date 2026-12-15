@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import Lightbox from '~/lightbox/lightbox';
 import './exhibit.css';
 import { Link } from 'react-router';
@@ -6,25 +5,37 @@ import { Link } from 'react-router';
 export default function Exhibit (props: any) {
     const hash = props.hash;
     const metadata = props.metadata;
-    const media = metadata.media;
     const collections = metadata.collections;
+    let materialLink = '';
 
-    if (!metadata.pieces)
+    let items = [];
+    if (props.type === 'piece') {
+        materialLink = 'portfolio';
+        items = metadata.pieces;
+    }
+    if (props.type === 'book') {
+        materialLink = 'books';
+        items = metadata.books;
+    }
+
+    if (!items)
         return;
 
-    const piece = metadata.pieces.find((p: any) => p.hash === hash);
-    const srcSet = `https://d239vh0ohrdra5.cloudfront.net/hashed_compressed/${hash}.webp` + ', ' + `https://d239vh0ohrdra5.cloudfront.net/hashed_uncompressed/${hash}.jpg`;
+    const item = items.find((i: any) => i.hash === hash);
+
+    if (!item)
+        return;
 
     // Description
-    const description = piece.description ?
-        <div className='exhibit-description'>{piece.description}</div> :
+    const description = item.description ?
+        <div className='exhibit-description'>{item.description}</div> :
         null;
 
     // Collections
     let collectionsDiv = null;
-    if (piece.collections?.length > 0) {
+    if (item.collections?.length > 0) {
         const collectionItems: any[] = [];
-        piece.collections.forEach((ck: number) => {
+        item.collections.forEach((ck: number) => {
             const c = collections.find((c: any) => c.id === ck);
 
             const dateSection = c.initial_date && c.end_date ?
@@ -51,10 +62,11 @@ export default function Exhibit (props: any) {
     // Media
     const parsedMedia: String[] = [];
     const mediaItems: any[] = [];
+    console.log(item.media)
     metadata.media.forEach((m: any) => {
-        if (piece.media.includes(m.id)) {
+        if (item.media.includes(m.id)) {
             parsedMedia.push(m);
-            mediaItems.push(<li><Link to={`/portfolio?media=${m.id}`}>{m.title}</Link></li>);
+            mediaItems.push(<li><Link to={`/${materialLink}?media=${m.id}`}>{m.title}</Link></li>);
         }
     })
     const mediaDiv = <ul className='materials-list'>{mediaItems}</ul>;
@@ -62,21 +74,13 @@ export default function Exhibit (props: any) {
     // Related imgs
     let relatedContent: any = null;
     const relatedItems: any[] = [];
-    metadata.pieces.forEach((p: any) => {
-        if (p.active && piece.children.includes(p.id)) {
-            const webpSrc = `https://d239vh0ohrdra5.cloudfront.net/hashed_compressed/${p.hash}.webp`;
-            const jpgSrc = `https://d239vh0ohrdra5.cloudfront.net/hashed_uncompressed/${p.hash}.jpg`;
-            const src = webpSrc + ', ' + jpgSrc;
+    items.forEach((i: any) => {
+        if (i.active && item.children.includes(i.id)) {
             relatedItems.push(<li className='related-img'>
                 <Lightbox
-                    source={src}
-                    webpSrc={webpSrc}
-                    jpgSrc={jpgSrc}
-                    hash={p.hash}
-                    name={p.title}
+                    item={i}
+                    type={props.type}
                     media={parsedMedia}
-                    startDate={p.start_date}
-                    endDate={p.end_date}
                     useSmall={true}
                     noDescription={true}
                 />
@@ -88,29 +92,26 @@ export default function Exhibit (props: any) {
     }
 
     let date = '';
-    if (piece.start_date)
-        date += piece.start_date;
-    if (piece.start_date && piece.end_date)
+    if (item.start_date)
+        date += item.start_date;
+    if (item.start_date && item.end_date)
         date += ' - ';
-    if (piece.end_date)
-        date += piece.end_date;
+    if (item.end_date)
+        date += item.end_date;
 
     return (
         <div id="exhibit">
             <div className='exhibit-title'>
-                <h1>{piece.title}</h1>
+                <h1>{item.title}</h1>
                 <span>{date}</span>
             </div>
             <div className='exhibit-wrap'>
                 <div className='exhibit-imgs'>
                     <div className='exhibit-lightbox'>
                         <Lightbox
-                            source={srcSet}
-                            hash={hash}
-                            name={piece.title}
+                            item={item}
+                            type={props.type}
                             media={parsedMedia}
-                            startDate={piece.start_date}
-                            endDate={piece.end_date}
                             noDescription={true}
                         />
                     </div>

@@ -28,16 +28,11 @@ export default function Date(props: any) {
 
             years[year].push(<div className="box">
                 <Lightbox
-                    hash={piece.hash}
+                    item={piece}
+                    type='piece'
                     source={srcSet}
                     thumbnailSrc={thumbnailSrc}
-                    name={piece.title}
-                    width={piece.image_width}
-                    height={piece.image_height}
-                    backgroundColor={piece.image_color}
                     media={parsedMedia}
-                    startDate={piece.start_date}
-                    endDate={piece.end_date}
                 />
             </div>);
         });

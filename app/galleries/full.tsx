@@ -1,5 +1,5 @@
 
-import { Link, useOutletContext, useSearchParams } from 'react-router';
+import { useOutletContext } from 'react-router';
 import Lightbox from '../lightbox/lightbox';
 import './gallery.css';
 
@@ -7,6 +7,23 @@ export default function Full(props: any) {
     const metadata = Object.create(useOutletContext());
     const media = metadata.media;
     const pieces = metadata.pieces ?? [];
+
+    const type = props.type ?? 'piece';
+
+    let items = [];
+    let folderPrefix = 'hashed_';
+    
+    if (!type || type === 'piece') {
+        items = pieces;
+    }
+    if (type === 'book') {
+        items = metadata.books;
+        folderPrefix = 'books/';
+    }
+    if (type === 'sketch') {
+        items = metadata.sketches;
+        folderPrefix = 'sketches/';
+    }
 
     const selectedMedia: number[] = [];
     if (props.params) {
@@ -19,38 +36,25 @@ export default function Full(props: any) {
 
     const lightboxes: any[] = [];
 
-    if (pieces) {
-        pieces.forEach((piece: any) => {
+    if (items) {
+        items.forEach((item: any) => {
             if (
-                piece.omitFromGallery || piece.parent_id || piece.parent_id ||
-                (selectedMedia.length > 0 && !piece.media.some((m:number) => selectedMedia.includes(m)))
+                item.omitFromGallery || item.parent_id || item.parent_id ||
+                (selectedMedia.length > 0 && !item.media.some((m:number) => selectedMedia.includes(m)))
             ) {
                 return;
             }
 
-            const webpSrc = `https://d239vh0ohrdra5.cloudfront.net/hashed_compressed/${piece.hash}.webp`;
-            const jpgSrc = `https://d239vh0ohrdra5.cloudfront.net/hashed_uncompressed/${piece.hash}.jpg`;
-            const thumbnailSrc = `https://d239vh0ohrdra5.cloudfront.net/thumbnails/pieces/${piece.hash}.jpg`;;
-
             const parsedMedia: String[] = [];
-            piece.media.forEach((m: number) => {
+            item.media.forEach((m: number) => {
                 parsedMedia.push(media.find((medium: any) => medium.id === m));
             });
 
             lightboxes.push(<div className="box">
                 <Lightbox
-                    hash={piece.hash}
-                    source={`${webpSrc}, ${jpgSrc}`}
-                    webpSrc={webpSrc}
-                    jpgSrc={jpgSrc}
-                    thumbnailSrc={thumbnailSrc}
-                    name={piece.title}
-                    width={piece.image_width}
-                    height={piece.image_height}
-                    backgroundColor={piece.image_color}
+                    item={item}
+                    type={type}
                     media={parsedMedia}
-                    startDate={piece.start_date}
-                    endDate={piece.end_date}
                 />
             </div>);
         });
