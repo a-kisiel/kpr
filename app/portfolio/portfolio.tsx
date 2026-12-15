@@ -1,24 +1,24 @@
-import { useContext, useState, useEffect } from 'react';
-import { Link, useOutletContext, useSearchParams } from 'react-router';
-import { BsArrowLeftShort } from 'react-icons/bs';
+import { useOutletContext, useSearchParams } from 'react-router';
 import Collection from '../galleries/collection';
 import Date from '../galleries/date';
 import Full from '../galleries/full';
 import Select from 'react-select';
 import './portfolio.css';
 
-function Gallery(mode: String, params: any) {
+function Gallery(mode: String, type = '', params: any) {
     if (mode === 'collection')
         return <Collection />;
     if (mode === 'date')
         return <Date />;
-    return <Full params={params} />;
+    return <Full type={type} params={params} />;
 };
 
 export default function Portfolio(props: any) {
     const metadata = useOutletContext();
     const [params, setParams] = useSearchParams();
     const mode = params.get('mode') ?? 'full';
+
+    const type = props.type;
 
     const media = metadata.media;
     
@@ -33,6 +33,8 @@ export default function Portfolio(props: any) {
     const selectOptions: any[] = [];
     if (media) {
         media.forEach((medium: any) => {
+            if (type === 'book' && medium.type !== 2)
+                return;
             const option = {
                 value: medium.id,
                 label: medium.title
@@ -56,7 +58,7 @@ export default function Portfolio(props: any) {
     return (
         <div id='portfolio'>
             <div id='portfolio-header'>
-                { mode === 'full' &&
+                { (mode === 'full' || type === 'books') &&
                     <div className='filter-wrapper'>
                         <Select
                             id='selector'
@@ -81,7 +83,7 @@ export default function Portfolio(props: any) {
                         />
                     </div>
                 }
-                <div>{Gallery(mode, params)}</div>
+                <div>{Gallery(mode, type, params)}</div>
             </div>
             <div className='clear'></div>
         </div>

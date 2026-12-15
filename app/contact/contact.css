@@ -17,6 +17,38 @@
     align-items: center; justify-content: center;
     width: 100%;
     max-width: 600px;
+
+    .contact-socials {
+        display: flex;
+        align-items: center; justify-content: space-between;
+        width: 100%;
+        padding: 0 20px;
+        margin-bottom: 20px;
+
+        a {
+            display: flex;
+            align-items: center;
+            color: #DEE2E6;
+            text-decoration: none;
+            margin: 5px;
+
+            &:hover {
+                color: #ADB5BD;
+                transition: color .2s;
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 475px) {
+    #contacts-holder {
+        .contact-socials {
+            flex-direction: column;
+            align-items: center;
+
+            a { margin-right: auto; }
+        }
+    }
 }
 
 .link-wrap {
@@ -59,15 +91,12 @@
     text-decoration: none;
     z-index: 4;
 }
-.commissions {
-    padding-bottom: 10px;
-}
 
 .commissions {
     display: flex; flex-direction: column;
     color: #DEE2E6;
-    
     text-decoration: none;
+    width: 100%;
     margin: auto;
     padding-bottom: 10px;
     z-index: 4;

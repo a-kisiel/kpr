@@ -23,8 +23,6 @@ export default function Collection(props: any) {
                 }
 
                 if (piece.collections && piece.collections.includes(collection.id)) {
-                    const srcSet = `https://d239vh0ohrdra5.cloudfront.net/hashed_compressed/${piece.hash}.webp` + ', ' + `https://d239vh0ohrdra5.cloudfront.net/hashed_uncompressed/${piece.hash}.jpg`;
-                    const thumbnailSrc = `https://d239vh0ohrdra5.cloudfront.net/thumbnails/pieces/${piece.hash}.jpg`;
 
                     const parsedMedia: String[] = [];
                     piece.media.forEach((m: number) => {
@@ -33,16 +31,9 @@ export default function Collection(props: any) {
         
                     lightboxes.push(<div className="box">
                         <Lightbox
-                            hash={piece.hash}
-                            source={srcSet}
-                            thumbnailSrc={thumbnailSrc}
-                            name={piece.title}
-                            width={piece.image_width}
-                            height={piece.image_height}
-                            backgroundColor={piece.image_color}
+                            item={piece}
+                            type='piece'
                             media={parsedMedia}
-                            startDate={piece.start_date}
-                            endDate={piece.end_date}
                         />
                     </div>);
                 }

@@ -3,8 +3,6 @@ import Menu from "../menu/menu";
 import Portfolio from "../portfolio/portfolio";
 import Contact from "../contact/contact";
 
-import { useOutletContext } from "react-router";
-
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "Katie Kisiel" },
@@ -13,11 +11,9 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function() {
-    const metadata = useOutletContext();
-
     return <div>
         <Menu />
-        <Portfolio />
+        <Portfolio type="piece" />
         <Contact />
     </div>;
 }

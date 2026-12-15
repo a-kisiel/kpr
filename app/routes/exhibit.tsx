@@ -18,7 +18,7 @@ export default function() {
 
     return <div>
         <Menu />
-        <Exhibit hash={params.hash} metadata={metadata}/>
+        <Exhibit hash={params.hash} type='piece' metadata={metadata}/>
         <Contact />
     </div>;
 }

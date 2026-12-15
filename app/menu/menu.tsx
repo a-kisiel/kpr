@@ -52,6 +52,13 @@ export default function MenuBar(props: any) {
                         </MenuItem>
                     </Menu>
                     {/* <span>|</span> */}
+                    <Button>
+                        <Link to="/books">Books</Link>
+                    </Button>
+                    <Button>
+                        <Link to="/sketches">Sketches</Link>
+                    </Button>
+                    {/* <span>|</span> */}
                     <Button onClick={openContact}>Contact</Button>
                     <Menu
                         id="contact-menu-component"
