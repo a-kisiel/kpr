@@ -5,7 +5,7 @@ import Button from "@mui/material/Button";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { Link } from 'react-router';
-import { FaBars, FaEtsy } from 'react-icons/fa';
+import { FaBars, FaChevronUp } from 'react-icons/fa';
 import { SiInstagram } from 'react-icons/si';
 import { FiMail } from 'react-icons/fi';
 import './menu.css';
@@ -90,14 +90,23 @@ export default function MenuBar(props: any) {
     const smallMenuComponent = 
         <div id='mobile-menu' className='menu-bar'>
             <Accordion style={{width: '100%'}}>
-                <AccordionSummary id='accordion-button' expandIcon={<FaBars id='hamburger-icon'/>}>
+                <AccordionSummary className='accordion-button' expandIcon={<FaBars id='hamburger-icon'/>}>
                     <div id='signature' className='menu-item'><img src='https://d239vh0ohrdra5.cloudfront.net/signature.png' alt='Katie Kisiel' /></div>
                 </AccordionSummary>
-                <AccordionDetails id='accordion-details'>
+                <AccordionDetails className='accordion-details'>
                     <div className='mobile-nav-menu'>
-                        <Link to="/portfolio?mode=collection"><span>View Collections</span><span></span></Link>
-                        <Link to="/portfolio?mode=date"><span>View By Year</span><span></span></Link>
-                        <Link to="/portfolio?mode=full"><span>View All</span><span></span></Link>
+                        <Accordion id="menu-piece-accordion">
+                            <AccordionSummary className='accordion-button' expandIcon={<FaChevronUp id='chevron-icon'/>}>
+                                <span>Pieces</span>
+                            </AccordionSummary>
+                            <AccordionDetails className='accordion-details'>
+                                <Link to="/portfolio?mode=full"><span>View All</span><span></span></Link>
+                                <Link to="/portfolio?mode=collection"><span>View by Collection</span><span></span></Link>
+                                <Link to="/portfolio?mode=date"><span>View by Year</span><span></span></Link>
+                            </AccordionDetails>
+                        </Accordion>
+                        <Link to="/books"><span>Books</span><span></span></Link>
+                        <Link to="/sketches"><span>Sketches</span><span></span></Link>
                     </div>
                 </AccordionDetails>
             </Accordion>
