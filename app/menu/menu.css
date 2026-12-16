@@ -100,14 +100,31 @@ a.menu-item:hover {
     font-size: 1.1em;
 }
 
-#accordion-button {
-    background-color: #212529;
-    padding: 0;
-    padding-right: 15px;
+#chevron-icon {
+    color: #DEE2E6;
 }
 
-#accordion-details {
-    background-color: #212529;
+.accordion-button {
+    font-size: 20px;
+    color: #DEE2E6 !important;
+    background-color: #212529 !important;
+    padding: 0 !important;
+    padding-right: 15px !important;
+}
+
+.accordion-details {
+    display: flex; flex-direction: column;
+    background-color: #212529 !important;
+
+    #menu-piece-accordion {
+        .MuiAccordionSummary-content {
+            margin: 0 !important;
+        }
+
+        .MuiAccordionDetails-root {
+            padding-top: 0 !important;
+        }
+    }
 }
 
 .clear {

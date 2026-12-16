@@ -16,7 +16,7 @@
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
     width: 100%;
-    max-width: 600px;
+    max-width: 800px;
 
     .contact-socials {
         display: flex;
@@ -25,16 +25,22 @@
         padding: 0 20px;
         margin-bottom: 20px;
 
-        a {
+        .contact-element {
             display: flex;
-            align-items: center;
-            color: #DEE2E6;
-            text-decoration: none;
-            margin: 5px;
+            align-items: center; justify-content: center;
+            width: 50%;
 
-            &:hover {
-                color: #ADB5BD;
-                transition: color .2s;
+            a {
+                display: flex;
+                align-items: center; justify-content: center;
+                color: #DEE2E6;
+                text-decoration: none;
+                margin: 5px;
+
+                &:hover {
+                    color: #ADB5BD;
+                    transition: color .2s;
+                }
             }
         }
     }
@@ -47,6 +53,8 @@
             align-items: center;
 
             a { margin-right: auto; }
+
+            .separator { display: none; }
         }
     }
 }
